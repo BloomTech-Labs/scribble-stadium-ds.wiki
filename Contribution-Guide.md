@@ -1,5 +1,6 @@
 TODO: Contribution Guide
 
+# Getting data into the right format for Tesseract to process
 
 Refer to the Tesseract GitHub repo: https://github.com/tesseract-ocr/tesstrain
 
