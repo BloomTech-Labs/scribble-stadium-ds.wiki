@@ -1,2 +1,2 @@
-- Text files should only contain text from the corresponding image (one line/row only).
-- `.txt` files should match the image file character for character, including backwards letters and misspelled words where possible.
+- `.gt.txt` files should only contain text from the corresponding image (one line/row only).
+- `.gt.txt` files should match the image file character for character, including backwards letters and misspelled words where possible.
