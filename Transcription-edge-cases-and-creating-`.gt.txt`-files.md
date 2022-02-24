@@ -1,0 +1,1 @@
+Text files should only contain text from the corresponding image (one line/row only). `.txt` files should match the image file character for character, including backwards letters and misspelled words where possible.``
