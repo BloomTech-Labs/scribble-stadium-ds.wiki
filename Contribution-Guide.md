@@ -13,7 +13,7 @@ Refer to the Tesseract GitHub repo: https://github.com/tesseract-ocr/tesstrain
 
 NOTE: If you want to generate line images for transcription from a full page, see tips in [issue 7](https://github.com/tesseract-ocr/tesstrain/issues/7) and in particular [@shreeshrii's shell script](https://github.com/tesseract-ocr/tesstrain/issues/7#issuecomment-419714852).
 
-# Transcription edge cases and creating .gt.txt files
+# Transcription edge cases and creating `.gt.txt` files
 
 - `.gt.txt` files should only contain characters as they appear in the corresponding image (one line/row only).
 - `.gt.txt` files should match the image file character for character, including backwards letters and misspelled words where possible.
