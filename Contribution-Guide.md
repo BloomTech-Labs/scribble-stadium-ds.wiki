@@ -18,7 +18,7 @@ NOTE: If you want to generate line images for transcription from a full page, se
 - `.gt.txt` files should only contain characters as they appear in the corresponding image (one line/row only).
 - `.gt.txt` files should match the image file character for character, including backwards letters and misspelled words where possible.
 
-# File upload guidelines
+# File upload guidelines and edge cases
 
 ### What are the limitations of the Tesseract and how do we ensure the best possible outcome when processing image files?
 
