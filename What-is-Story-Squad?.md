@@ -1,8 +1,4 @@
-# What is Story Squad?
-
-
-
-## Basics
+# Basics
 Welcome to the DS Repo for Story Squad. It can be a little overwhelming for new cohorts, so here are the basics that you need. The following recommendations in this `Basics` section for future cohorts were made on 12/17/21.
  
 - First, [here](https://bloomtech.notion.site/DS-Video-Archive-bef99d6bc5224e02944bb5aae4394148) is a link to our DS Video Archive. It has powerpoints and videos walking through everything from cloning this repo to your computer to building your own custom OCR model from scratch(which you don’t *have* to do, thanks to Docker!).
@@ -21,27 +17,22 @@ Welcome to the DS Repo for Story Squad. It can be a little overwhelming for new 
 
 
 
-## Deployment
-
-
-### **Infrastructure**
-The infrastructure is handled by AWS Elastic Beanstalk Service using Docker containers.
+# **Infrastructure**
+The infrastructure of the DS API is handled by AWS Elastic Beanstalk Service using Docker containers.
 
 These links were important to learn where to start with `AWS`:
 - [The Official labs guide for DS](https://docs.labs.lambdaschool.com/data-science/)
 - [A guide to setting up HTTPS on Route 53 (may require APL)](https://docs.labs.lambdaschool.com/guides/aws/elastic-beanstalk/elastic-beanstalk-dns)
 - [AWS EBS Dashboard](https://console.aws.amazon.com/elasticbeanstalk/home?region=us-east-1#/environments)
 
-### **Infrastructure for Training Tesseract**
 
-
-### **API Endpoints**
+## **API Endpoints**
 <img src="assets/endpoints.png" alt="arch diagram"/>
 
 
-#### Running the API
+## Running the API
 Use the following to run the API in the background of your machine:
-`docker-compose -f docker-compose.yml up --build -d train`
+`docker-compose -f docker-compose.yml up --build -d api`
 
 *Note!:* The API will fail to initiate unless you have a valid `GOOGLE_CREDS` environment variable set. This environment variable points to the contents of a credential file (application or service) generated from the google cloud console. If you have a credential file downloaded, simply run the following to place the file contents into the environment variable:
 
