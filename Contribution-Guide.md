@@ -1,10 +1,9 @@
-TODO: Contribution Guide
+## Training Data
+Tesseract requires training data that appears in very particular format. All the training data must be placed in a folder nested within `data/`. This folder must be named `<MODEL_NAME>-ground-truth` where `<MODEL_NAME>` is any name of your choice. Each training image in the folder must be in `.tiff` or `.png` format. Each image must have an accompanying file with the same file name but the extension `.gt.txt` and not the image extension. This textfile contains the "ground truth" or the text you'd like Tesseract to learn to extract. 
 
-# Getting data into the right format for Tesseract to process
 
-Refer to the Tesseract GitHub repo: https://github.com/tesseract-ocr/tesstrain
 
-### Provide ground truth
+### Providing Ground Truth
 
 - Place ground truth consisting of line images and transcriptions in the folder `data/MODEL_NAME-ground-truth`. This list of files will be split into training and evaluation data, the ratio is defined by the `RATIO_TRAIN` variable.
 - Images must be TIFF and have the extension `.tif` or PNG and have the extension `.png`, `.bin.png` or `.nrm.png`.
@@ -13,14 +12,13 @@ Refer to the Tesseract GitHub repo: https://github.com/tesseract-ocr/tesstrain
 
 NOTE: If you want to generate line images for transcription from a full page, see tips in [issue 7](https://github.com/tesseract-ocr/tesstrain/issues/7) and in particular [@shreeshrii's shell script](https://github.com/tesseract-ocr/tesstrain/issues/7#issuecomment-419714852).
 
-# Creating `.gt.txt` files and edge cases
+### Important Notes about `.gt.txt` files
 
 - `.gt.txt` files should only contain characters as they appear in the corresponding image (one line/row only).
 - `.gt.txt` files should match the image file character for character, including backwards letters and misspelled words where possible.
 
-# File upload guidelines and edge cases
 
-### What are the limitations of the Tesseract and how do we ensure the best possible outcome when processing image files?
+### Limitations of Tesseract
 
 - Sideways/perpendicular text cannot be processed by the OCR - Automatic rejection
 ![90](https://user-images.githubusercontent.com/79892558/155460927-8d856ddf-0d3c-44e5-8b0d-101afde69146.jpg)
