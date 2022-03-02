@@ -1,1 +1,1 @@
-Goto [https://github.com/BloomTech-Labs/scribble-stadium-ds](https://github.com/BloomTech-Labs/scribble-stadium-ds)
+# Goto [https://github.com/BloomTech-Labs/scribble-stadium-ds#readme](https://github.com/BloomTech-Labs/scribble-stadium-ds#readme)
