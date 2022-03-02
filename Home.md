@@ -27,7 +27,7 @@ These links were important to learn where to start with `AWS`:
 
 
 ## **API Endpoints**
-<img src="assets/endpoints.png" alt="arch diagram"/>
+<img src="https://raw.githubusercontent.com/BloomTech-Labs/scribble-stadium-ds/36808166ef02a65cf4d40e60ad510f5e574e735e/assets/endpoints.png" alt="arch diagram"/>
 
 
 ## Running the API
