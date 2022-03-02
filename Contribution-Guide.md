@@ -1,9 +1,10 @@
 # OCR
 
 
+## Creating an OCR Experiment
+TODO
 
-
-### Training Data - Providing Ground Truth
+## Providing Training Data  (Ground Truth)
 
 Tesseract requires training data that appears in very particular format. All the training data must be placed in a folder nested within `data/`. This folder must be named `<MODEL_NAME>-ground-truth` where `<MODEL_NAME>` is any name of your choice. Each training image in the folder must be in `.tiff` or `.png` format. Each image must have an accompanying file with the same file name but the extension `.gt.txt` and not the image extension. This textfile contains the "ground truth" or the text you'd like Tesseract to learn to extract. 
 
@@ -29,8 +30,7 @@ NOTE: If you want to generate line images for transcription from a full page, se
 ![Image from iOS (15)](https://user-images.githubusercontent.com/79892558/155460756-5939ffa9-54e2-4fb7-87fa-9e1a7f81c9a0.jpg)
 
 
-## Creating an OCR Experiment
-TODO
+
 
 # API
 
