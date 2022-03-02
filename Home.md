@@ -54,7 +54,7 @@ The logs will be available via the Docker UI or by using `docker-compose logs tr
 
 
 ### **Security**
-<img src="assets/security_diagram.png" alt="security"/>
+<img src="https://github.com/BloomTech-Labs/scribble-stadium-ds/raw/36808166ef02a65cf4d40e60ad510f5e574e735e/assets/security_diagram.png" alt="security"/>
 
 - Functionality
    - Currently there is an APIRoute class that can plug into the application router for different endpoints. This function takes all incoming requests and separates the authorization header from the request client to check if that client is authorized to use the API endpoints.
