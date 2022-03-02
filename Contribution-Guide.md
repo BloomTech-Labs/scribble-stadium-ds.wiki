@@ -15,6 +15,8 @@
 
 [Hidden Markov model - Wikipedia](https://en.wikipedia.org/wiki/Hidden_Markov_model)
 
+[LSTMs Explained](https://colah.github.io/posts/2015-08-Understanding-LSTMs/)
+
 [A Visual Guide to Using BERT for the First Time](https://jalammar.github.io/a-visual-guide-to-using-bert-for-the-first-time/)
 
 ## Post Processing Tricks
