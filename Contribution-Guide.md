@@ -2,7 +2,122 @@
 
 
 ## Creating an OCR Experiment
-TODO
+
+### Overview
+The ```structured_experiments``` directory within the app houses all the experiments for the project. Given the R&D nature of the problem we are trying to solve, we wanted a place where we could house experiments and make them easily recreatable. This is where we can experiment with different preprocessing techniques, hyper-parameter tuning, or training data to hopefully decrease the character error rate and word error rate.
+
+There is a ```guidelines.md``` file in the directory that outlines the template the stakeholder asked us to follow that is based on the Scientific Method. 
+
+The reason we Dockerized the experiments was for ease in recreating the experiment locally and asynchronously. For the test experiment that Niger created, we only have to run the following script in the command line interface within the root directory to recreate his test experiment:
+
+```docker-compose -f docker-compose.yml build train && docker-compose -f structured_experiments/2022.02.01.test/docker-compose.yml up --build train_test_experiment```
+
+### Components of a Structured Experiment
+
+What composes a structured experiment? In this context: 
+
+- ```Dockerfile```
+- ```docker-compose.yml```
+- ```experiment.sh```
+- ```experiments.md``` 
+- ```requirements.txt```
+- ```setup_ground_truth.py```
+- ```test_model.py```
+
+#### Dockerfile
+
+A ```Dockerfile``` is a text file that contains all the command line scripts needed to create a Docker image. Within the test_experiment's ```Dockerfile``` we have:
+
+``` 
+FROM scribble-ocr-train as tesseract_base_image
+ADD requirements.txt /tmp/requirements.txt
+RUN pip install -r /tmp/requirements.txt
+COPY experiment.sh /train/tesstrain/experiment.sh
+COPY setup_ground_truth.py /train/tesstrain/setup_ground_truth.py
+COPY test_model.py /train/tesstrain/test_model.py
+CMD ["sh" "/train/tesstrain/experiment.sh"]
+```
+What is happening in the Dockerfile? Essentially they are command line scripts that we are using to setup the environment in the Docker container:
+
+- The first line is taking the scribble training set and using it as the base Tesseract image
+- Then we add the ```requirements.txt``` to the Docker environment
+- Then we pip install those requirements
+- Next, we copy the ```experiment.sh```, ```setup_ground_truth.py```, and ```test_model.py``` files from our local machine to our container
+- Lastly, we use the ```CMD``` command to run the experiment shell script, which houses more command line scripts that setup the Kaggle training data ground truth and test model
+
+**```docker-compose.yml```**
+---
+This YAML file creates the services that the container will use. Since we have a Docker container for Tesseract, we need to use Docker's Compose to run our structured experiments. 
+
+```
+version: "3"
+
+services:
+  train_test_experiment:
+    image: test_experiment
+    container_name: test_experiment
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    volumes:
+      - "../../data:/train/tesstrain/data"
+    command: sh /train/tesstrain/experiment.sh
+```
+The important things to note about the docker-compose.yml file:
+```
+services:                   <- What follows next is what's in the service
+    train_test_experiment:  <- Name of the service
+        image:              <- Name of the Docker image 
+        container_name:     <- Name of the Docker container
+        build:              <- This tells the service to build the app
+            context:        <- This is where to look to build the app
+                         *Note: the . denotes to look at the root directory*
+            dockerfile:     <- Which Dockerfile to use
+        volumes:            <- Used to persist data, this case, training data
+                         *Note: the "../../data:/train/tesstrain/data"
+                                sets the directory thats 2 levels up to the
+                                /train/tesstrain/data directory in our 
+                                container
+        command:            <- runs a command
+                         *Note: sh says that next arg is going to be the
+                                filepath that leads to your shell script
+```
+
+**```experiment.sh```**
+---
+This is the shell file that houses the command line scripts to run the "bones" of the experiment as it calls on the ```setup_ground_truth.py``` to provide Tesseract with additional Kaggle data, as well as calling on the ```test_model.py``` to actually train and test the model. 
+
+>*The ```docker-compose.yml``` uses the ```experiment.sh```'s filepath in its command argument to help cut down on length and complexity in the ```Dockerfile```*
+
+We can also tune the model's hyper-parameters in the fourth line's ```make``` command
+
+```
+echo 'Setting Up Kaggle Test Data for Tesseract Training'
+python setup_ground_truth.py /train/tesstrain/data/kaggle-ground-truth
+echo 'Training Kaggle Test Model'
+make training MODEL_NAME=kaggle START_MODEL=eng TESSDATA=/train/tessdata MAX_ITERATIONS=100
+cp data/kaggle.traineddata /train/tessdata/kaggle.traineddata
+echo 'Finished Training Model'
+echo 'Testing Kaggle Model'
+python test_model.py
+echo 'Finished Testing Model'
+```
+
+**```requirements.txt```**
+---
+This is where our container's virtual environment's libraries are stored.
+
+**```experiments.md```**
+---
+There are two templates to consider when creating documentation: ```guidelines.md``` and ```experiment.md```. The ```guidelines.md``` has outlined the scientific method and how to apply it to your experiment. This should be in your experiment's markdown file following the template that Niger laid out in his ```experiments.md```
+
+**```setup_ground_truth.py```** 
+---
+This is where Niger sets up the ground truth files for Tesseract for the Kaggle data set. This is something you will need to change if you are looking to augment the training the data as it is currently only configured for the test experiment Kaggle training data. 
+
+**```test_model.py```**
+---
+This is where the model is housed. Currently, it set to the story-squad test data. 
 
 ## Providing Training Data  (Ground Truth)
 
