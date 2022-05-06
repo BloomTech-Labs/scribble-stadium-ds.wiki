@@ -12,7 +12,7 @@ The reason we Dockerized the experiments was for ease in recreating the experime
 
 ```docker-compose -f docker-compose.yml build train && docker-compose -f structured_experiments/2022.02.01.test/docker-compose.yml up --build train_test_experiment```
 
-### Components of a Structured Experiment
+## Components of a Structured Experiment
 
 What composes a structured experiment? In this context: 
 
@@ -24,7 +24,7 @@ What composes a structured experiment? In this context:
 - ```setup_ground_truth.py```
 - ```test_model.py```
 
-#### Dockerfile
+### Dockerfile
 
 A ```Dockerfile``` is a text file that contains all the command line scripts needed to create a Docker image. Within the test_experiment's ```Dockerfile``` we have:
 
@@ -45,7 +45,7 @@ What is happening in the Dockerfile? Essentially they are command line scripts t
 - Next, we copy the ```experiment.sh```, ```setup_ground_truth.py```, and ```test_model.py``` files from our local machine to our container
 - Lastly, we use the ```CMD``` command to run the experiment shell script, which houses more command line scripts that setup the Kaggle training data ground truth and test model
 
-#### docker-compose.yml
+### docker-compose.yml
 
 This YAML file creates the services that the container will use. Since we have a Docker container for Tesseract, we need to use Docker's Compose to run our structured experiments. 
 
@@ -83,7 +83,7 @@ services:                   <- What follows next is what's in the service
                                 filepath that leads to your shell script
 ```
 
-#### experiment.sh
+### experiment.sh
 
 This is the shell file that houses the command line scripts to run the "bones" of the experiment as it calls on the ```setup_ground_truth.py``` to provide Tesseract with additional Kaggle data, as well as calling on the ```test_model.py``` to actually train and test the model. 
 
@@ -103,19 +103,19 @@ python test_model.py
 echo 'Finished Testing Model'
 ```
 
-#### requirements.txt
+### requirements.txt
 
 This is where our container's virtual environment's libraries are stored.
 
-#### experiments.md
+### experiments.md
 
 There are two templates to consider when creating documentation: ```guidelines.md``` and ```experiment.md```. The ```guidelines.md``` has outlined the scientific method and how to apply it to your experiment. This should be in your experiment's markdown file following the template that Niger laid out in his ```experiments.md```
 
-#### setup_ground_truth.py
+### setup_ground_truth.py
 
 This is where Niger sets up the ground truth files for Tesseract for the Kaggle data set. This is something you will need to change if you are looking to augment the training the data as it is currently only configured for the test experiment Kaggle training data. 
 
-#### test_model.py
+### test_model.py
 
 This is where the model is housed. Currently, it is set to the Story Squad test data. 
 
