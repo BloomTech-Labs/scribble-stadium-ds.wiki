@@ -12,7 +12,7 @@ The reason we Dockerized the experiments was for ease in recreating the experime
 
 ```docker-compose -f docker-compose.yml build train && docker-compose -f structured_experiments/2022.02.01.test/docker-compose.yml up --build train_test_experiment```
 
-## Components of a Structured Experiment
+# Components of a Structured Experiment
 
 What composes a structured experiment? In this context: 
 
@@ -24,7 +24,7 @@ What composes a structured experiment? In this context:
 - ```setup_ground_truth.py```
 - ```test_model.py```
 
-### Dockerfile
+## Dockerfile
 
 A ```Dockerfile``` is a text file that contains all the command line scripts needed to create a Docker image. Within the test_experiment's ```Dockerfile``` we have:
 
@@ -45,7 +45,7 @@ What is happening in the Dockerfile? Essentially they are command line scripts t
 - Next, we copy the ```experiment.sh```, ```setup_ground_truth.py```, and ```test_model.py``` files from our local machine to our container
 - Lastly, we use the ```CMD``` command to run the experiment shell script, which houses more command line scripts that setup the Kaggle training data ground truth and test model
 
-### docker-compose.yml
+## docker-compose.yml
 
 This YAML file creates the services that the container will use. Since we have a Docker container for Tesseract, we need to use Docker's Compose to run our structured experiments. 
 
@@ -83,7 +83,7 @@ services:                   <- What follows next is what's in the service
                                 filepath that leads to your shell script
 ```
 
-### experiment.sh
+## experiment.sh
 
 This is the shell file that houses the command line scripts to run the "bones" of the experiment as it calls on the ```setup_ground_truth.py``` to provide Tesseract with additional Kaggle data, as well as calling on the ```test_model.py``` to actually train and test the model. 
 
@@ -103,23 +103,26 @@ python test_model.py
 echo 'Finished Testing Model'
 ```
 
-### requirements.txt
+## requirements.txt
 
 This is where our container's virtual environment's libraries are stored.
 
-### experiments.md
+## experiments.md
 
 There are two templates to consider when creating documentation: ```guidelines.md``` and ```experiment.md```. The ```guidelines.md``` has outlined the scientific method and how to apply it to your experiment. This should be in your experiment's markdown file following the template that Niger laid out in his ```experiments.md```
 
-### setup_ground_truth.py
+## setup_ground_truth.py
 
 This is where Niger sets up the ground truth files for Tesseract for the Kaggle data set. This is something you will need to change if you are looking to augment the training the data as it is currently only configured for the test experiment Kaggle training data. 
 
-### test_model.py
+## test_model.py
 
 This is where the model is housed. Currently, it is set to the Story Squad test data. 
 
-## Providing Training Data  (Ground Truth)
+
+
+
+# Providing Training Data  (Ground Truth)
 
 Tesseract requires training data that appears in very particular format. All the training data must be placed in a folder nested within `data/`. This folder must be named `<MODEL_NAME>-ground-truth` where `<MODEL_NAME>` is any name of your choice. Each training image in the folder must be in `.tiff` or `.png` format. Each image must have an accompanying file with the same file name but the extension `.gt.txt` and not the image extension. This textfile contains the "ground truth" or the text you'd like Tesseract to learn to extract. 
 
@@ -130,13 +133,13 @@ Tesseract requires training data that appears in very particular format. All the
 
 NOTE: If you want to generate line images for transcription from a full page, see tips in [issue 7](https://github.com/tesseract-ocr/tesstrain/issues/7) and in particular [@shreeshrii's shell script](https://github.com/tesseract-ocr/tesstrain/issues/7#issuecomment-419714852).
 
-#### Important Notes about `.gt.txt` files
+## Important Notes about `.gt.txt` files
 
 - `.gt.txt` files should only contain characters as they appear in the corresponding image (one line/row only).
 - `.gt.txt` files should match the image file character for character, including backwards letters and misspelled words where possible.
 
 
-#### Limitations of Tesseract
+## Limitations of Tesseract
 
 - Sideways/perpendicular text cannot be processed by the OCR - Automatic rejection
 ![90](https://user-images.githubusercontent.com/79892558/155460927-8d856ddf-0d3c-44e5-8b0d-101afde69146.jpg)
